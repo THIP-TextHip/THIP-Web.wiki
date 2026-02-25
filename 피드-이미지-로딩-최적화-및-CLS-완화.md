@@ -89,7 +89,7 @@ https://github.com/user-attachments/assets/5eed1976-e4a0-410f-b890-a9989a54fa6f
 
 
 **4.2 이미지 로딩 지연 개선**
-<Before>
 
-<After>
+**Before**
 
+**After**
