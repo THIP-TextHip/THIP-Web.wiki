@@ -97,6 +97,10 @@ https://github.com/user-attachments/assets/5eed1976-e4a0-410f-b890-a9989a54fa6f
 
 **Before**
 
+
+
+* 아래쪽(아직 안 보이는 게시글)의 이미지 요청이 한번에 일어남
+
 **After**
 
 https://github.com/user-attachments/assets/aa787d93-b58c-4c55-bf06-61451db904ca
