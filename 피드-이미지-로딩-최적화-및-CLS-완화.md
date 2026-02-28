@@ -97,13 +97,13 @@ https://github.com/user-attachments/assets/5eed1976-e4a0-410f-b890-a9989a54fa6f
 
 **Before**
 
-
+https://github.com/user-attachments/assets/a9f1dcab-eba8-454f-bf3e-0fe651ce78f0
 
 * 아래쪽(아직 안 보이는 게시글)의 이미지 요청이 한번에 일어남
 
 **After**
 
-https://github.com/user-attachments/assets/aa787d93-b58c-4c55-bf06-61451db904ca
+https://github.com/user-attachments/assets/1b4d1426-cada-4273-9414-ce1030bfdece
 
 * 스크롤을 내릴 때마다 새 이미지들이 그때그때 추가로 요청되는 것을 확인할 수 있음
 
