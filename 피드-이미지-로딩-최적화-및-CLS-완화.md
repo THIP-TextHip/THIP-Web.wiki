@@ -58,8 +58,13 @@
 
 **2.3 피드 이미지 로딩 최적화**
 * 미리보기 이미지를 최대 3개로 제한
-* 적용 코드
-``
+* `PostBody.tsx`
+  * 피드 미리보기 이미지 렌더링을 `LazyImage` 컴포넌트로 교체
+  * 미리보기 이미지는 최대 3장만 노출하도록 유지 (`slice(0, 3)`)
+* `LazyImage`
+  * `IntersectionObserver`로 뷰포트 진입 시점에 실제 이미지 로드
+  * 로딩 완료 시 `blur -> 선명`, `opacity`, `scale` 전환으로 부드러운 표시 효과 적용
+  * `loading="lazy"`, `decoding="async"`, `fetchPriority="low"` 설정 유지
 
 ---
 
@@ -93,3 +98,8 @@ https://github.com/user-attachments/assets/5eed1976-e4a0-410f-b890-a9989a54fa6f
 **Before**
 
 **After**
+
+https://github.com/user-attachments/assets/aa787d93-b58c-4c55-bf06-61451db904ca
+
+* 스크롤을 내릴 때마다 새 이미지들이 그때그때 추가로 요청되는 것을 확인할 수 있음
+
