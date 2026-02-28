@@ -57,7 +57,7 @@
 * FollowList와 Post 스켈레톤 전환 시점 통일
 
 **2.3 피드 이미지 로딩 최적화**
-* 미리보기 이미지를 최대 3개로 제한
+* 피드 카드(PostBody)에서 미리보기 이미지를 즉시 로딩하지 않고, 뷰포트 근처에 도달했을 때만 실제 이미지 URL을 주입하여 네트워크 요청을 발생시키는 IntersectionObserver 기반Lazy Loading 구조를 적용
 * `PostBody.tsx`
   * 피드 미리보기 이미지 렌더링을 `LazyImage` 컴포넌트로 교체
   * 미리보기 이미지는 최대 3장만 노출하도록 유지 (`slice(0, 3)`)
