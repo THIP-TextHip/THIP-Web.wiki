@@ -1,4 +1,4 @@
-<h1><strong>SEO 개선</strong></h1>
+
 <blockquote>
 <p>대상: 검색 유입 최적화</p>
 <p>스택: React 19 + Vite + React Router v7 + Vercel (CSR SPA)</p>
