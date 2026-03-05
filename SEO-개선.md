@@ -36,7 +36,9 @@ API에서 책 제목·저자 로드 완료
 <h3><strong>구현 내용</strong></h3>
 <p><code>react-helmet-async</code> 설치 후, <code>main.tsx</code>에 <code>HelmetProvider</code>를 추가해 앱 전체에서 <code>&lt;Helmet&gt;</code>을 사용할 수 있도록 했다.</p>
 <p><code>title</code>과 <code>description</code>을 받아 <code>&lt;head&gt;</code>에 주입하는 공통 컴포넌트 <code>SEOHead</code>를 만들었다. 기본값을 내장해 props가 없을 때도 기존 메타태그가 유지된다.</p>
-<pre><code class="language-tsx">// src/components/common/SEOHead.tsx
+
+```tsx
+// src/components/common/SEOHead.tsx
 const DEFAULT_TITLE = 'THIP, 독서를 기록하는 가장 힙한 방법';
 const DEFAULT_DESC = '커뮤니티형 독서 기록 플랫폼 THIP';
 
@@ -49,25 +51,31 @@ const SEOHead = ({ title, description }: SEOHeadProps) =&gt; {
     &lt;/Helmet&gt;
   );
 };
-</code></pre>
+```
+
 <p><code>SearchBook.tsx</code>에는 API 응답의 <code>bookDetail.title</code>과 <code>bookDetail.authorName</code>을 그대로 활용해 <code>SEOHead</code>를 적용했다. <code>bookDetail</code>이 null인 로딩 중에는 기본값이 유지된다.</p>
-<pre><code class="language-tsx">// src/pages/searchBook/SearchBook.tsx
+
+```tsx
+// src/pages/searchBook/SearchBook.tsx
 {
-  bookDetail &amp;&amp; (
-    &lt;SEOHead
+  bookDetail && (
+    <SEOHead
       title={bookDetail.title}
       description={`${bookDetail.authorName} 저 | THIP에서 독서모임과 독후감을 만나보세요.`}
-    /&gt;
+    />
   );
 }
-</code></pre>
-<p><code>GroupDetail.tsx</code>에는 <code>roomData.roomName</code>과 <code>roomData.bookTitle</code>을 활용했다.</p>
-<pre><code class="language-tsx">// src/pages/groupDetail/GroupDetail.tsx
-&lt;SEOHead
+```
+GroupDetail.tsx에는 roomData.roomName과 roomData.bookTitle을 활용했다.
+
+```tsx
+// src/pages/groupDetail/GroupDetail.tsx
+<SEOHead
   title={roomData.roomName}
   description={`${roomData.bookTitle} 독서모임 | THIP에서 함께 읽어요.`}
-/&gt;
-</code></pre>
+/>
+```
+
 <p>적용 우선순위는 다음과 같다.</p>
 <pre><code>1순위 /search/book/:isbn 책 제목·저자 → 구글 검색 직접 연결
 2순위 /group/detail/:roomId 모임명·책 제목
@@ -86,22 +94,25 @@ Disallow: /memory/
 Sitemap: &lt;https://thip.co.kr/sitemap.xml&gt;
 </code></pre>
 <p><code>sitemap.xml</code>은 정적으로 접근 가능한 주요 경로만 포함했다.</p>
-<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-&lt;urlset xmlns=&quot;&lt;http://www.sitemaps.org/schemas/sitemap/0.9&gt;&quot;&gt;
-  &lt;url&gt;
-    &lt;loc&gt;&lt;https://thip.co.kr/&gt;&lt;/loc&gt;
-    &lt;priority&gt;1.0&lt;/priority&gt;
-  &lt;/url&gt;
-  &lt;url&gt;
-    &lt;loc&gt;&lt;https://thip.co.kr/feed&gt;&lt;/loc&gt;
-    &lt;priority&gt;0.8&lt;/priority&gt;
-  &lt;/url&gt;
-  &lt;url&gt;
-    &lt;loc&gt;&lt;https://thip.co.kr/group&gt;&lt;/loc&gt;
-    &lt;priority&gt;0.8&lt;/priority&gt;
-  &lt;/url&gt;
-&lt;/urlset&gt;
-</code></pre>
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://thip.co.kr/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://thip.co.kr/feed</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thip.co.kr/group</loc>
+    <priority>0.8</priority>
+  </url>
+</urlset>
+```
+
 <blockquote>
 <p>책 페이지(<code>/search/book/:isbn</code>)는 ISBN 수가 수천 개 이상이 될 수 있으므로, 빌드 시 API를 호출해 동적으로 sitemap을 생성하는 스크립트 추가를 중장기적으로 검토할 수 있다.</p>
 </blockquote>
